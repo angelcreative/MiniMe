@@ -7,7 +7,7 @@ import {
 import { useLanguage } from '../i18n/LanguageContext';
 import { LockSimple } from '@phosphor-icons/react';
 import { Button, Spinner } from './Button';
-import { Segmented } from './Segmented';
+import { Picker } from './Picker';
 
 interface Props {
   currency: CheckoutCurrency;
@@ -18,10 +18,7 @@ interface Props {
   onPaymentError: (message: string) => void;
 }
 
-const DISPLAY: Record<CheckoutCurrency, { amount: string; symbol: string }> = {
-  EUR: { amount: '1.00', symbol: '€' },
-  USD: { amount: '1.10', symbol: '$' },
-};
+const DISPLAY: Record<CheckoutCurrency, string> = { EUR: '€1', USD: '$1.10' };
 
 export const PaymentCheckout: React.FC<Props> = ({
   currency,
@@ -90,29 +87,23 @@ export const PaymentCheckout: React.FC<Props> = ({
     }
   };
 
-  const { amount, symbol } = DISPLAY[currency];
-
   return (
     <div className="w-full flex flex-col gap-4 enter">
       <div className="flex flex-col gap-2">
         <p className="inline-flex items-center gap-2 text-label font-medium text-muted">
-          <LockSimple size={16} weight="duotone" />
+          <LockSimple size={16} weight="bold" aria-hidden />
           {t.checkoutBadge}
         </p>
         <h2 className="font-serif text-heading text-text">{t.checkoutTitle}</h2>
         <p className="text-small text-muted max-w-prose">{t.checkoutSubtitle}</p>
       </div>
 
-      <div className="flex items-center justify-between gap-4 rounded-inner bg-bg p-4">
-        <div className="flex flex-col">
-          <span className="text-small text-muted">{t.checkoutFee}</span>
-          <span className="font-serif text-heading text-text tabular-nums">
-            {symbol}
-            {amount}
-          </span>
-        </div>
-        <Segmented<CheckoutCurrency>
-          size="sm"
+      <div className="flex flex-wrap items-center gap-6">
+        <p className={`mm-coin ${currency === 'USD' ? 'mm-coin--long' : ''}`}>
+          <span className="sr-only">{t.checkoutFee}: </span>
+          {DISPLAY[currency]}
+        </p>
+        <Picker<CheckoutCurrency>
           label="Currency"
           value={currency}
           onChange={onCurrencyChange}

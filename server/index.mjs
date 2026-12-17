@@ -344,8 +344,8 @@ app.post('/api/create-checkout-session', checkoutLimiter, async (req, res) => {
           },
         },
       ],
-      success_url: `${origin}/?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/?payment_cancelled=1`,
+      success_url: `${origin}/app?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/app?payment_cancelled=1`,
       metadata: {
         product: 'minime-generation',
         generations: '1',
@@ -563,8 +563,19 @@ app.post('/api/generate-baby', generateLimiter, async (req, res) => {
   }
 });
 
-// Static SPA (production). In Vite dev, the frontend is served by Vite with a proxy.
+// Static pages (production): the landing at "/", the app at "/app".
+// In Vite dev, the frontend is served by Vite with a proxy.
 const distDir = path.join(ROOT, 'dist');
+
+// The app used to live at "/": Stripe returns and creator links that still point
+// there go on to the app with their query intact.
+const APP_PARAMS = ['session_id', 'payment_cancelled', 'access'];
+app.get('/', (req, res, next) => {
+  if (!APP_PARAMS.some((key) => key in req.query)) return next();
+  res.redirect(302, `/app${req.url.slice(req.url.indexOf('?'))}`);
+});
+app.get('/app', (_req, res) => res.sendFile(path.join(distDir, 'app.html')));
+
 app.use(express.static(distDir));
 // Express 5 path-to-regexp: use middleware fallback (not app.get('*')).
 app.use((req, res, next) => {

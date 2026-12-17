@@ -6,14 +6,13 @@ import { tryConvertHeicToJpeg, validateParentPhoto } from '../services/imageForm
 import { useLanguage } from '../i18n/LanguageContext';
 import { Camera, UploadSimple, X } from '@phosphor-icons/react';
 import { Button } from './Button';
-import { ExampleTag } from './ExampleTag';
 
 interface ImageUploaderProps {
   label: string;
   image: UploadedImage | null;
   onImageUpload: (img: UploadedImage) => void;
   onRemove: () => void;
-  /** Example portrait shown faded until the viewer adds their own. */
+  /** Drawn face that holds the place until there is a photo. */
   placeholderSrc: string;
 }
 
@@ -103,7 +102,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
 
   return (
     <>
-      <div className="flex flex-col gap-2 p-4 rounded-container bg-surface shadow-sm">
+      <div className="mm-panel flex flex-col gap-3 p-3 sm:p-4">
         <input
           type="file"
           ref={fileInputRef}
@@ -112,7 +111,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
           onChange={handleFileChange}
         />
 
-        <div className="relative aspect-square rounded-inner overflow-hidden bg-subtle">
+        <div className="relative aspect-square rounded-inner overflow-hidden bg-slot">
           {image ? (
             <>
               <img
@@ -127,7 +126,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
                   setFormatError(null);
                 }}
                 aria-label={`${t.remove} · ${label}`}
-                className="ctl touch absolute top-2 right-2 z-raised w-control h-control rounded-full bg-surface text-text shadow-sm flex items-center justify-center"
+                className="mm-tag-btn absolute top-2 right-2 z-raised"
               >
                 <X size={16} weight="bold" />
               </button>
@@ -137,15 +136,13 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               type="button"
               onClick={triggerFileUpload}
               aria-label={`${t.upload} · ${label}`}
-              className="ctl absolute inset-0 w-full h-full"
+              className="mm-slot absolute inset-0 w-full h-full"
             >
               <img
                 src={placeholderSrc}
                 alt=""
-                className="w-full h-full object-cover opacity-50"
-                loading="lazy"
+                className="w-full h-full object-cover"
               />
-              <ExampleTag />
             </button>
           )}
         </div>
@@ -161,18 +158,18 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               onClick={triggerFileUpload}
               aria-label={`${image ? t.replace : t.upload} · ${label}`}
             >
-              <UploadSimple size={16} weight="duotone" />
+              <UploadSimple size={16} weight="bold" className="hidden sm:block" aria-hidden />
               {image ? t.replace : t.upload}
             </Button>
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              className="mm-btn--icon"
               onClick={() => setShowCamera(true)}
               aria-label={`${t.camera} · ${label}`}
               title={t.camera}
-              className="ctl touch w-control h-control rounded-full bg-bg text-text border border-control-border flex items-center justify-center"
             >
-              <Camera size={16} weight="duotone" />
-            </button>
+              <Camera size={18} weight="bold" aria-hidden />
+            </Button>
           </div>
         </div>
 

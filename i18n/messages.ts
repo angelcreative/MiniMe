@@ -1,8 +1,8 @@
 import type { Lang } from '../data/trivia';
 
 export type Messages = {
-  badge: string;
-  tagline: string;
+  workspaceTitle: string;
+  photosLabel: string;
   dadPhoto: string;
   momPhoto: string;
   uploadPortrait: string;
@@ -20,7 +20,6 @@ export type Messages = {
   verifyingBody: string;
   creatorModeTitle: string;
   creatorModeBody: string;
-  readyTitle: string;
   readyBody: string;
   resultTitle: string;
   resultSubtitle: string;
@@ -71,11 +70,9 @@ export type Messages = {
   waitSkip: string;
   waitCombining: string;
   waitUsually: string;
-  langLabel: string;
   upload: string;
   camera: string;
   readPhotoFail: string;
-  heroTitle: string;
   childLabel: string;
   remove: string;
   replace: string;
@@ -89,10 +86,6 @@ export type Messages = {
   creatorAccessBadge: string;
   paymentVerifiedBadge: string;
   priceNote: string;
-  darkTheme: string;
-  lightTheme: string;
-  exampleTag: string;
-  readyFilledTitle: string;
   readyFilledBody: string;
   samplesReading: string;
   samplesPairing: string;
@@ -102,8 +95,8 @@ export type Messages = {
 
 export const MESSAGES: Record<Lang, Messages> = {
   en: {
-    badge: 'AI family portrait',
-    tagline: 'Add a photo of each parent and we\'ll imagine your child at age five.',
+    workspaceTitle: 'Make your MiniMe',
+    photosLabel: 'Photos of both parents',
     dadPhoto: 'Parent one',
     momPhoto: 'Parent two',
     uploadPortrait: 'Add a clear, front-facing photo',
@@ -121,7 +114,6 @@ export const MESSAGES: Record<Lang, Messages> = {
     verifyingBody: 'This takes a few seconds.',
     creatorModeTitle: 'Creator mode',
     creatorModeBody: 'Add both photos and generate. Checkout is skipped.',
-    readyTitle: 'Your portrait will appear here',
     readyBody: 'Add both photos, choose boy or girl, and we\'ll take you to a secure checkout.',
     resultTitle: 'Meet your MiniMe',
     resultSubtitle: 'Imagined from both parents’ features.',
@@ -147,7 +139,7 @@ export const MESSAGES: Record<Lang, Messages> = {
     demoFatherCaption: 'Parent one',
     demoMotherCaption: 'Parent two',
     demoPredicted: 'At age five',
-    demoDisclaimer: 'Example only. Portraits are artistic illustrations, not scientific predictions.',
+    demoDisclaimer: 'Portraits are artistic illustrations, not scientific predictions.',
     checkoutBadge: 'Secure checkout by Stripe',
     checkoutTitle: 'Unlock your portrait',
     checkoutSubtitle: 'One payment, one portrait. No account or subscription.',
@@ -172,11 +164,9 @@ export const MESSAGES: Record<Lang, Messages> = {
     waitSkip: 'Skip',
     waitCombining: 'Blending features',
     waitUsually: 'Painting your future {child}\'s face — usually 20–45 seconds.',
-    langLabel: 'Language',
     upload: 'Upload',
     camera: 'Use camera',
     readPhotoFail: 'We couldn’t read this photo. Try a JPG, PNG or WebP.',
-    heroTitle: 'See who your child might be',
     childLabel: 'Child',
     remove: 'Remove photo',
     replace: 'Replace',
@@ -190,10 +180,6 @@ export const MESSAGES: Record<Lang, Messages> = {
     creatorAccessBadge: 'Creator access',
     paymentVerifiedBadge: 'Payment confirmed',
     priceNote: 'One-time payment',
-    darkTheme: 'Switch to dark theme',
-    lightTheme: 'Switch to light theme',
-    exampleTag: 'Example',
-    readyFilledTitle: 'Ready when you are',
     readyFilledBody: 'Choose girl or boy and we\'ll take you to a secure checkout.',
     samplesReading: 'Reading facial traits',
     samplesPairing: 'Pairing hereditary samples',
@@ -201,8 +187,8 @@ export const MESSAGES: Record<Lang, Messages> = {
     samplesHint: 'Choose girl or boy below.',
   },
   es: {
-    badge: 'Retrato familiar con IA',
-    tagline: 'Añade una foto de cada progenitor e imaginaremos a vuestro hijo o hija con cinco años.',
+    workspaceTitle: 'Crea tu MiniMe',
+    photosLabel: 'Fotos de los progenitores',
     dadPhoto: 'Progenitor uno',
     momPhoto: 'Progenitor dos',
     uploadPortrait: 'Añade una foto nítida y de frente',
@@ -220,7 +206,6 @@ export const MESSAGES: Record<Lang, Messages> = {
     verifyingBody: 'Tarda unos segundos.',
     creatorModeTitle: 'Modo creador',
     creatorModeBody: 'Añade ambas fotos y genera. Sin pago.',
-    readyTitle: 'Tu retrato aparecerá aquí',
     readyBody: 'Añade ambas fotos, elige niño o niña y te llevaremos a un pago seguro.',
     resultTitle: 'Conoce a tu MiniMe',
     resultSubtitle: 'Imaginado a partir de los rasgos de ambos.',
@@ -246,7 +231,7 @@ export const MESSAGES: Record<Lang, Messages> = {
     demoFatherCaption: 'Progenitor uno',
     demoMotherCaption: 'Progenitor dos',
     demoPredicted: 'Con cinco años',
-    demoDisclaimer: 'Solo es un ejemplo. Los retratos son ilustraciones artísticas, no predicciones científicas.',
+    demoDisclaimer: 'Los retratos son ilustraciones artísticas, no predicciones científicas.',
     checkoutBadge: 'Pago seguro con Stripe',
     checkoutTitle: 'Desbloquea tu retrato',
     checkoutSubtitle: 'Un pago, un retrato. Sin cuenta ni suscripción.',
@@ -271,11 +256,9 @@ export const MESSAGES: Record<Lang, Messages> = {
     waitSkip: 'Saltar',
     waitCombining: 'Combinando rasgos',
     waitUsually: 'Pintando la cara de tu futur{o/a} {child} — suele tardar 20–45 segundos.',
-    langLabel: 'Idioma',
     upload: 'Subir',
     camera: 'Usar cámara',
     readPhotoFail: 'No pudimos leer esta foto. Prueba con JPG, PNG o WebP.',
-    heroTitle: 'Descubre cómo podría ser tu hijo',
     childLabel: 'Bebé',
     remove: 'Quitar foto',
     replace: 'Cambiar',
@@ -289,10 +272,6 @@ export const MESSAGES: Record<Lang, Messages> = {
     creatorAccessBadge: 'Acceso creador',
     paymentVerifiedBadge: 'Pago confirmado',
     priceNote: 'Pago único',
-    darkTheme: 'Cambiar a tema oscuro',
-    lightTheme: 'Cambiar a tema claro',
-    exampleTag: 'Ejemplo',
-    readyFilledTitle: 'Todo listo',
     readyFilledBody: 'Elige niña o niño y te llevaremos a un pago seguro.',
     samplesReading: 'Leyendo rasgos faciales',
     samplesPairing: 'Emparejando muestras hereditarias',

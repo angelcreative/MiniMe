@@ -1,7 +1,7 @@
 import React from 'react';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
-type Size = 'sm' | 'md' | 'lg';
+type Size = 'md' | 'lg';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   isLoading?: boolean;
@@ -10,16 +10,14 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-primary text-on-primary disabled:bg-subtle disabled:text-muted',
-  secondary:
-    'bg-bg text-text border border-control-border disabled:bg-subtle disabled:text-muted disabled:border-transparent',
-  ghost: 'bg-transparent text-accent underline-offset-4 hover:underline disabled:text-muted',
+  primary: 'mm-btn',
+  secondary: 'mm-btn mm-btn--pink',
+  ghost: 'mm-link',
 };
 
 const SIZES: Record<Size, string> = {
-  sm: 'h-control-sm px-2',
-  md: 'h-control px-4',
-  lg: 'h-control-lg px-4',
+  md: 'mm-btn--small',
+  lg: '',
 };
 
 export const Spinner: React.FC<{ className?: string }> = ({ className = '' }) => (
@@ -43,7 +41,7 @@ export const Button: React.FC<ButtonProps> = ({
     type={type}
     disabled={disabled || isLoading}
     aria-busy={isLoading || undefined}
-    className={`ctl touch inline-flex items-center justify-center gap-2 rounded-control font-sans text-label font-medium whitespace-normal text-center ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+    className={`${VARIANTS[variant]} ${variant === 'ghost' ? '' : SIZES[size]} ${className}`}
     {...props}
   >
     {isLoading && <Spinner />}

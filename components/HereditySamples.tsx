@@ -5,7 +5,7 @@ const COLUMNS = 13;
 const STEP_MS = 2400;
 
 /**
- * Overlay shown on the example child once both parent photos are in:
+ * Takes the portrait's place once both parent photos are in:
  * a minimal double helix plus short steps that settle on "samples ready".
  */
 export const HereditySamples: React.FC = () => {
@@ -23,9 +23,7 @@ export const HereditySamples: React.FC = () => {
 
   return (
     <div
-      className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-4 enter"
-      style={{ background: 'color-mix(in srgb, var(--surface) 64%, transparent)' }}
-    >
+      className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-4 enter">
       <div className="helix" aria-hidden>
         {Array.from({ length: COLUMNS }, (_, i) => (
           <span key={i} className="helix-col" style={{ animationDelay: `${i * -120}ms` }}>
@@ -56,10 +54,10 @@ export const HereditySamples: React.FC = () => {
         .helix-col { position: relative; width: 8px; height: 64px; }
         .helix-dot {
           position: absolute; left: 0; top: 28px; width: 8px; height: 8px;
-          border-radius: 9999px; background: var(--primary);
+          border-radius: 9999px; background: var(--mm-brown);
           animation: helixA 2000ms ease-in-out infinite;
         }
-        .helix-b { animation-name: helixB; opacity: 0.45; }
+        .helix-b { animation-name: helixB; background: var(--mm-mauve); }
         .helix-rung {
           position: absolute; left: 3px; top: 8px; width: 2px; height: 48px;
           background: var(--control-border); opacity: 0.5;

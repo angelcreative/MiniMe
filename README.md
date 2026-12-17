@@ -4,6 +4,8 @@ Upload photos of both parents and generate an AI prediction of their child at ag
 
 Live site: [https://myminime.space](https://myminime.space)
 
+Pages: the landing is `/` (`index.html` + `landing/`), the app is `/app` (`app.html` + `App.tsx`). Both share `styles/minime.css`.
+
 ## Security model (required for public launch)
 
 1. **OpenAI API key is server-only** — never `VITE_*`, never Vite `define`, never Docker build-arg into the SPA.

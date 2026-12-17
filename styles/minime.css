@@ -1,0 +1,226 @@
+/* MiniMe: the palette, the type and the 3D pieces that the landing and the app share. */
+
+:root {
+  --mm-ink: #2b2a28;
+  --mm-ink-nav: #4a4541;
+  --mm-ink-soft: #6b655e;
+  --mm-ink-faint: #756e66;
+  /* The button colours lead the page: yellow and its brown edge, pink and its mauve edge. */
+  --mm-sun: #ffd25e;
+  --mm-sun-side: #f5b13d;
+  --mm-brown: #8f5b12;
+  --mm-rose: #fff0f0;
+  --mm-rose-side: #f9c4d2;
+  --mm-mauve: #b18597;
+  --mm-paper: #fbf7f2;
+  --mm-paper-warm: #fff3ee;
+  --mm-card: #ffffff;
+  --mm-line: #efe6dc;
+  --mm-pink: #ffd6dc;
+  --mm-peach: #ffe9dd;
+  --mm-yellow: #ffedb8;
+  --mm-mint: #cff0e6;
+  --mm-blue: #dcebf7;
+  --mm-lilac: #e7ddf7;
+  --mm-sans: "Manrope", system-ui, sans-serif;
+  --mm-serif: "Fraunces", Georgia, serif;
+}
+
+/* ── The 3D button ────────────────────────────────────────────────────────────
+   A face that sits on a thick side (`::before`, pushed back on z) and travels
+   down into it: 0.25em on hover, all 0.75em on press. Every measure is in em, so one
+   rule draws every size. */
+
+.mm-btn {
+  --mm-face: var(--mm-sun);
+  --mm-face-hovered: #ffdb7d;
+  --mm-side: var(--mm-sun-side);
+  --mm-edge: var(--mm-brown);
+  --mm-ground: rgb(143 91 18 / 0.16);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625em;
+  box-sizing: border-box;
+  block-size: auto;
+  min-block-size: 3.375em;
+  /* The side and its ground shadow hang 1.375em below the face. */
+  margin-block-end: 1.375em;
+  padding: 0.75em 1.625em;
+  border: 2px solid var(--mm-edge);
+  border-radius: 0.75em;
+  background: var(--mm-face);
+  color: var(--mm-ink);
+  font-family: var(--mm-sans);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform-style: preserve-3d;
+  transition:
+    transform 150ms cubic-bezier(0, 0, 0.58, 1),
+    background-color 150ms cubic-bezier(0, 0, 0.58, 1);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--mm-side);
+    box-shadow:
+      0 0 0 2px var(--mm-edge),
+      0 0.625em 0 0 var(--mm-ground);
+    transform: translate3d(0, 0.75em, -1em);
+    transition:
+      transform 150ms cubic-bezier(0, 0, 0.58, 1),
+      box-shadow 150ms cubic-bezier(0, 0, 0.58, 1);
+  }
+
+  /* The face moves away from the pointer. This keeps the strip it leaves behind
+     part of the button, so its top edge neither flickers nor loses the click. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.875em 0 0;
+  }
+
+  &:hover {
+    background: var(--mm-face-hovered);
+    transform: translate(0, 0.25em);
+
+    &::before {
+      box-shadow:
+        0 0 0 2px var(--mm-edge),
+        0 0.5em 0 0 var(--mm-ground);
+      transform: translate3d(0, 0.5em, -1em);
+    }
+  }
+
+  &:active {
+    background: var(--mm-face-hovered);
+    transform: translate(0, 0.75em);
+
+    &::before {
+      box-shadow:
+        0 0 0 2px var(--mm-edge),
+        0 0 0 0 var(--mm-ground);
+      transform: translate3d(0, 0, -1em);
+    }
+  }
+
+  /* Not available yet: pushed in and drained of colour. */
+  &:disabled {
+    --mm-edge: #cfc5b9;
+
+    background: #f3ece3;
+    color: var(--mm-ink-soft);
+    cursor: not-allowed;
+    transform: translate(0, 0.75em);
+
+    &::before {
+      box-shadow: 0 0 0 2px var(--mm-edge);
+      transform: translate3d(0, 0, -1em);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--mm-ink);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+.mm-btn--pink {
+  --mm-face: var(--mm-rose);
+  --mm-face-hovered: #ffe9e9;
+  --mm-side: var(--mm-rose-side);
+  --mm-edge: var(--mm-mauve);
+  --mm-ground: #ffe3e2;
+  color: #382b22;
+}
+
+.mm-btn--small {
+  min-block-size: 44px;
+  padding: 0.5em 1.125em;
+  font-size: 14px;
+}
+
+.mm-btn--large {
+  padding-inline: 1.75em;
+  font-size: 18px;
+}
+
+/* A choice made of 3D buttons. The chosen one turns yellow and stays pushed in. */
+.mm-pick {
+  display: flex;
+  gap: 14px;
+
+  & .mm-btn:has(img) {
+    min-block-size: 56px;
+    padding: 4px 1.25em 4px 0.625em;
+  }
+
+  & .mm-btn img {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+
+  & .mm-btn[aria-pressed="true"] {
+    --mm-face: var(--mm-sun);
+    --mm-face-hovered: var(--mm-sun);
+    --mm-edge: var(--mm-brown);
+
+    transform: translate(0, 0.75em);
+
+    &::before {
+      box-shadow: 0 0 0 2px var(--mm-edge);
+      transform: translate3d(0, 0, -1em);
+    }
+  }
+}
+
+.mm-ai {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  padding: 5px 9px;
+  border: 2px solid var(--mm-mauve);
+  border-radius: 10px;
+  background: var(--mm-rose);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* The euro, as a coin cut like the buttons. */
+.mm-coin {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 132px;
+  block-size: 132px;
+  margin-block-end: 12px;
+  border: 2px solid var(--mm-brown);
+  border-radius: 50%;
+  background: var(--mm-sun);
+  box-shadow:
+    inset 0 0 0 8px var(--mm-sun),
+    inset 0 0 0 10px var(--mm-sun-side),
+    0 10px 0 -2px var(--mm-sun-side),
+    0 10px 0 0 var(--mm-brown);
+  font-size: 56px;
+  line-height: 1;
+  rotate: -6deg;
+}

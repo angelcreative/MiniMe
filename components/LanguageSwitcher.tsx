@@ -1,20 +1,14 @@
 import React from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
-import type { Lang } from '../data/trivia';
-import { Segmented } from './Segmented';
+import { Button } from './Button';
 
+/** One button that names the other language, in that language. */
 export const LanguageSwitcher: React.FC = () => {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, setLang } = useLanguage();
+  const next = lang === 'en' ? 'es' : 'en';
   return (
-    <Segmented<Lang>
-      size="sm"
-      label={t.langLabel}
-      value={lang}
-      onChange={setLang}
-      options={[
-        { id: 'en', label: 'EN' },
-        { id: 'es', label: 'ES' },
-      ]}
-    />
+    <Button variant="secondary" lang={next} onClick={() => setLang(next)}>
+      {next === 'es' ? 'Español' : 'English'}
+    </Button>
   );
 };

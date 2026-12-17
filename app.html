@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniMe</title>
+    <meta name="theme-color" content="#FBF7F2" />
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="%232F3E46"/><circle cx="16" cy="16" r="6" fill="%23D97757"/></svg>' />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,600,100&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      /* Tailwind names for the MiniMe palette in styles/minime.css. */
+      tailwind.config = {
+        theme: {
+          screens: { sm: '640px', lg: '1024px' },
+          colors: {
+            transparent: 'transparent',
+            current: 'currentColor',
+            white: '#FFFFFF',
+            bg: 'var(--mm-paper)',
+            surface: 'var(--mm-card)',
+            slot: 'var(--mm-yellow)',
+            girl: 'var(--mm-pink)',
+            boy: 'var(--mm-mint)',
+            text: 'var(--mm-ink)',
+            muted: 'var(--mm-ink-soft)',
+            accent: 'var(--mm-brown)',
+            primary: 'var(--mm-brown)',
+            subtle: 'var(--mm-line)',
+            'success-bg': 'var(--mm-mint)',
+            'success-text': '#14523A',
+            'warning-bg': 'var(--mm-yellow)',
+            'warning-text': '#6B430A',
+            'error-bg': 'var(--mm-pink)',
+            'error-text': '#7C2036',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+          },
+          fontSize: {
+            heading: ['1.75rem', { lineHeight: '1.15' }],
+            lead: ['1.375rem', { lineHeight: '1.3' }],
+            body: ['1.0625rem', { lineHeight: '1.5' }],
+            small: ['0.875rem', { lineHeight: '1.5' }],
+            label: ['0.9375rem', { lineHeight: '1.4' }],
+          },
+          borderRadius: {
+            none: '0',
+            inner: '18px',
+            full: '9999px',
+          },
+          zIndex: {
+            base: '0',
+            raised: '10',
+            sticky: '100',
+            dropdown: '200',
+            overlay: '300',
+            modal: '400',
+            toast: '500',
+            tooltip: '600',
+          },
+          extend: {
+            maxWidth: { content: '1200px', prose: '80ch' },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

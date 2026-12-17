@@ -20,18 +20,21 @@ import {
   saveDraftPaymentToken,
   storedToUploaded,
 } from './services/draftStorage';
-import { ExampleTag } from './components/ExampleTag';
 import { HereditySamples } from './components/HereditySamples';
 import { GenerationWaitExperience } from './components/GenerationWaitExperience';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
-import { ThemeToggle } from './components/ThemeToggle';
 import { useLanguage } from './i18n/LanguageContext';
-import { Segmented } from './components/Segmented';
+import { Mark } from './components/Mark';
+import { Picker } from './components/Picker';
+import boyFace from './landing/assets/boy.svg';
+import girlFace from './landing/assets/girl.svg';
+import parentOne from './assets/parent-one.svg';
+import parentTwo from './assets/parent-two.svg';
+import './app.css';
 import { Spinner } from './components/Button';
 import {
   ArrowCounterClockwise,
   ArrowRight,
-  Baby,
   DownloadSimple,
   ShareNetwork,
   Warning,
@@ -328,7 +331,6 @@ const App: React.FC = () => {
   const creatorMode = Boolean(creatorAccess);
   const showFlow = checkoutOpen || (creatorMode && genState.isLoading);
   const parentsReady = Boolean(dadImage && momImage);
-  const exampleChild = gender === 'girl' ? '/demo/child-girl.jpg' : '/demo/child-boy.jpg';
 
   const ctaLabel = genState.isLoading
     ? t.creatingMagic
@@ -342,58 +344,42 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-bg text-text">
-      <header className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <span className="inline-flex items-center gap-2 font-serif text-lead text-text">
-          <Baby size={24} weight="duotone" aria-hidden />
+      <header className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex items-center justify-between gap-4">
+        <a href="/" className="inline-flex items-center gap-2 font-serif text-lead text-text">
+          <Mark />
           MiniMe
-        </span>
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <LanguageSwitcher />
-        </div>
+        </a>
+        <LanguageSwitcher />
       </header>
 
-      <main className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 flex flex-col gap-8 sm:gap-12 lg:gap-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
-          <section className="lg:col-span-7 flex flex-col gap-8" aria-labelledby="hero-title">
-            <div className="flex flex-col gap-2">
-              <p className="text-label font-medium text-muted">{t.badge}</p>
-              <h1
-                id="hero-title"
-                className="font-serif text-heading sm:text-title text-text max-w-headline"
-              >
-                {t.heroTitle}
-              </h1>
-              <p className="text-body text-muted max-w-prose">{t.tagline}</p>
+      <main className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
+        <h1 className="sr-only">{t.workspaceTitle}</h1>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+          <section className="lg:col-span-7 flex flex-col gap-4" aria-label={t.photosLabel}>
+            <div className="grid grid-cols-2 gap-3 sm:gap-6">
+              <ImageUploader
+                label={t.dadPhoto}
+                image={dadImage}
+                onImageUpload={persistDad}
+                onRemove={() => persistDad(null)}
+                placeholderSrc={parentOne}
+              />
+              <ImageUploader
+                label={t.momPhoto}
+                image={momImage}
+                onImageUpload={persistMom}
+                onRemove={() => persistMom(null)}
+                placeholderSrc={parentTwo}
+              />
             </div>
-
-            <div className="flex flex-col gap-4">
-              <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
-                <ImageUploader
-                  label={t.dadPhoto}
-                  image={dadImage}
-                  onImageUpload={persistDad}
-                  onRemove={() => persistDad(null)}
-                  placeholderSrc="/demo/father.jpg"
-                />
-                <ImageUploader
-                  label={t.momPhoto}
-                  image={momImage}
-                  onImageUpload={persistMom}
-                  onRemove={() => persistMom(null)}
-                  placeholderSrc="/demo/mother.jpg"
-                />
-              </div>
-              <p className="text-small text-muted max-w-prose">{t.formatsHint}</p>
-            </div>
-
+            <p className="text-small text-muted max-w-prose">{t.formatsHint}</p>
           </section>
 
           <aside
             ref={panelRef}
-            className="lg:col-span-5 lg:sticky lg:top-8 scroll-mt-4 flex flex-col gap-4"
+            className="lg:col-span-5 lg:sticky lg:top-4 scroll-mt-4 flex flex-col gap-4"
           >
-            <div className="p-4 rounded-container bg-surface shadow-sm">
+            <div className="mm-panel p-4">
               {genState.resultImage ? (
                 <div className="flex flex-col gap-4 enter">
                   <div className="relative aspect-square rounded-inner overflow-hidden bg-subtle">
@@ -402,7 +388,7 @@ const App: React.FC = () => {
                       alt={t.resultTitle}
                       className="w-full h-full object-cover"
                     />
-                    <span className="absolute top-2 left-2 rounded-full bg-surface text-text text-label font-medium px-2 shadow-sm">
+                    <span className="mm-ai">
                       {t.aiGenerated}
                     </span>
                   </div>
@@ -412,11 +398,11 @@ const App: React.FC = () => {
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <Button variant="secondary" size="lg" onClick={handleDownload}>
-                      <DownloadSimple size={16} weight="duotone" aria-hidden />
+                      <DownloadSimple size={16} weight="bold" aria-hidden />
                       {t.download}
                     </Button>
                     <Button size="lg" onClick={handleShare}>
-                      <ShareNetwork size={16} weight="duotone" aria-hidden />
+                      <ShareNetwork size={16} weight="bold" aria-hidden />
                       {t.share}
                     </Button>
                   </div>
@@ -466,48 +452,33 @@ const App: React.FC = () => {
                 </div>
               ) : (
                 <div className="flex flex-col gap-4">
-                  <div className="relative aspect-square rounded-inner overflow-hidden bg-subtle">
-                    <img
-                      key={gender}
-                      src={exampleChild}
-                      alt=""
-                      className="w-full h-full object-cover enter"
-                    />
-                    {/* Blurred copy cross-fades in (opacity only) once both photos are in. */}
-                    <img
-                      src={exampleChild}
-                      alt=""
-                      aria-hidden
-                      className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl"
-                      style={{
-                        opacity: parentsReady ? 1 : 0,
-                        transition: 'opacity var(--t-enter) var(--ease)',
-                      }}
-                    />
+                  <div className={`relative aspect-square max-h-[40vh] w-full rounded-inner overflow-hidden ${
+                      gender === 'girl' ? 'bg-girl' : 'bg-boy'
+                    }`}>
                     {parentsReady ? (
                       <HereditySamples key={`${dadImage?.previewUrl.length}-${momImage?.previewUrl.length}`} />
                     ) : (
-                      <ExampleTag />
+                      <img
+                        key={gender}
+                        src={gender === 'girl' ? girlFace : boyFace}
+                        alt=""
+                        className="w-full h-full object-contain p-4 enter"
+                      />
                     )}
                   </div>
-                  <Segmented<ChildGender>
+                  <Picker<ChildGender>
                     label={t.childLabel}
                     value={gender}
                     onChange={persistGender}
-                    className="w-full"
+                    className="mm-pick--fill"
                     options={[
-                      { id: 'girl', label: t.girl },
-                      { id: 'boy', label: t.boy },
+                      { id: 'girl', label: t.girl, face: girlFace },
+                      { id: 'boy', label: t.boy, face: boyFace },
                     ]}
                   />
-                  <div className="flex flex-col gap-2 px-2">
-                    <h2 className="font-serif text-lead text-text">
-                      {parentsReady ? t.readyFilledTitle : t.readyTitle}
-                    </h2>
-                    <p className="text-small text-muted">
-                      {parentsReady ? t.readyFilledBody : t.readyBody}
-                    </p>
-                  </div>
+                  <p className="text-small text-muted">
+                    {parentsReady ? t.readyFilledBody : t.readyBody}
+                  </p>
                   <Button
                     size="lg"
                     onClick={handleGenerateClick}
@@ -518,7 +489,7 @@ const App: React.FC = () => {
                     {ctaLabel}
                     {!genState.isLoading && <ArrowRight size={16} weight="bold" aria-hidden />}
                   </Button>
-                  <p className="text-small text-muted px-2 pb-2">{t.demoDisclaimer}</p>
+                  <p className="text-small text-muted">{t.demoDisclaimer}</p>
                 </div>
               )}
             </div>
@@ -527,7 +498,7 @@ const App: React.FC = () => {
                 {t.creatorBanner}
               </p>
             )}
-            {paidReady && !creatorMode && !genState.resultImage && (
+            {paidReady && !creatorMode && !genState.isLoading && !genState.resultImage && (
               <p className="text-small text-success-text bg-success-bg rounded-inner px-4 py-2">
                 {t.paidBanner}
               </p>
@@ -537,13 +508,12 @@ const App: React.FC = () => {
                 role="alert"
                 className="flex items-start gap-2 text-small text-error-text bg-error-bg rounded-inner px-4 py-2"
               >
-                <Warning size={20} weight="duotone" className="shrink-0" aria-hidden />
+                <Warning size={20} weight="bold" className="shrink-0" aria-hidden />
                 {genState.error}
               </p>
             )}
           </aside>
         </div>
-
       </main>
     </div>
   );

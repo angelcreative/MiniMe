@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { LAB_STAGES, TRIVIA_CARDS, shuffleTrivia } from '../data/trivia';
 import { useLanguage } from '../i18n/LanguageContext';
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight, Check } from '@phosphor-icons/react';
 import { Button } from './Button';
 
 type WaitMode = 'paid' | 'creator';
@@ -87,13 +87,10 @@ export const GenerationWaitExperience: React.FC<GenerationWaitExperienceProps> =
   return (
     <div className="w-full flex flex-col gap-4 enter" role="status" aria-live="polite">
       <div className="flex flex-col gap-2">
-        <span
-          className={`self-start inline-flex items-center rounded-full px-2 text-label font-medium ${
-            mode === 'creator' ? 'bg-warning-bg text-warning-text' : 'bg-success-bg text-success-text'
-          }`}
-        >
+        <p className="flex items-center gap-2 text-label font-semibold text-accent">
+          <Check size={18} weight="bold" aria-hidden />
           {mode === 'creator' ? t.creatorAccessBadge : t.paymentVerifiedBadge}
-        </span>
+        </p>
         <h2 className="font-serif text-heading text-text">{stage.label[lang]}</h2>
         <p className="text-small text-muted max-w-prose">
           {waitUsually} {t.waitKeepOpen}
@@ -101,8 +98,8 @@ export const GenerationWaitExperience: React.FC<GenerationWaitExperienceProps> =
       </div>
 
       <div className="flex flex-col gap-2">
-        <div className="h-1 w-full rounded-full bg-subtle overflow-hidden">
-          <div className="h-full w-1/3 rounded-full bg-primary progress-indeterminate" />
+        <div className="mm-progress">
+          <div className="progress-indeterminate" />
         </div>
         <div className="flex justify-between text-small text-muted tabular-nums">
           <span>{t.waitCombining}</span>
@@ -153,9 +150,9 @@ export const GenerationWaitExperience: React.FC<GenerationWaitExperienceProps> =
           <span className="text-small text-muted tabular-nums">
             {(triviaIndex % deck.length) + 1} / {deck.length}
           </span>
-          <Button variant="ghost" size="sm" onClick={goNext}>
+          <Button variant="ghost" onClick={goNext}>
             {quizGuess !== null || card.kind === 'fact' ? t.waitNext : t.waitSkip}
-            <ArrowRight size={16} />
+            <ArrowRight size={16} weight="bold" aria-hidden />
           </Button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 
 import React, { useRef, useEffect, useState } from 'react';
-import { ArrowsClockwise, X } from '@phosphor-icons/react';
+import { ArrowsClockwise, Camera, X } from '@phosphor-icons/react';
 import { Button } from './Button';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -126,16 +126,16 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({ onCapture, onClose
       style={{ background: 'var(--scrim)' }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="w-full max-w-md bg-surface rounded-container shadow-lg p-4 flex flex-col gap-4 max-h-[90vh] overflow-auto">
+      <div className="w-full max-w-md mm-panel p-4 flex flex-col gap-4 max-h-[90vh] overflow-auto">
         <div className="flex items-center justify-between gap-2 pl-2">
           <h3 className="font-serif text-lead text-text">{t.cameraTitle}</h3>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="ctl touch w-control h-control rounded-full bg-surface text-text flex items-center justify-center"
+            className="mm-tag-btn"
           >
-            <X size={20} />
+            <X size={16} weight="bold" aria-hidden />
           </button>
         </div>
 
@@ -165,24 +165,20 @@ export const CameraCapture: React.FC<CameraCaptureProps> = ({ onCapture, onClose
             </div>
 
             <div className="relative flex items-center justify-center">
-              <button
-                type="button"
-                onClick={handleCapture}
-                aria-label={t.capture}
-                className="ctl w-16 h-16 rounded-full bg-primary p-1 flex items-center justify-center"
-              >
-                <span className="block w-full h-full rounded-full border-2 border-on-primary" />
-              </button>
+              <Button size="lg" onClick={handleCapture}>
+                <Camera size={20} weight="bold" aria-hidden />
+                {t.capture}
+              </Button>
               {hasMultipleCameras && (
-                <button
-                  type="button"
+                <Button
+                  variant="secondary"
+                  className="mm-btn--icon absolute right-0"
                   onClick={switchCamera}
                   aria-label={t.switchCamera}
                   title={t.switchCamera}
-                  className="ctl touch absolute right-0 w-control h-control rounded-full bg-bg text-text border border-control-border flex items-center justify-center"
                 >
-                  <ArrowsClockwise size={16} weight="duotone" />
-                </button>
+                  <ArrowsClockwise size={18} weight="bold" aria-hidden />
+                </Button>
               )}
             </div>
           </>

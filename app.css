@@ -1,0 +1,168 @@
+@import './styles/minime.css';
+
+/* The app: the workspace where a portrait is made. */
+
+:root {
+  color-scheme: light;
+  --scrim: rgb(43 42 40 / 0.5);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mm-paper);
+  color: var(--mm-ink);
+  font-family: var(--mm-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-serif,
+.mm-coin {
+  font-family: var(--mm-serif);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mm-ink);
+  outline-offset: 3px;
+}
+
+.mm-panel {
+  border: 1px solid var(--mm-line);
+  border-radius: 28px;
+  background: var(--mm-card);
+  box-shadow:
+    0 1px 2px rgb(43 42 40 / 0.04),
+    0 12px 32px rgb(43 42 40 / 0.06);
+}
+
+/* The empty place for a photo: press it to add one. */
+.mm-slot img {
+  transition: scale 200ms var(--ease);
+}
+
+.mm-slot:hover img {
+  scale: 1.03;
+}
+
+.mm-slot:focus-visible {
+  outline-offset: -5px;
+  border-radius: 18px;
+}
+
+/* Small flat control that sits on a photo or in a corner. */
+.mm-tag-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border: 2px solid var(--mm-mauve);
+  border-radius: 12px;
+  background: var(--mm-rose);
+  color: var(--mm-ink);
+}
+
+.mm-tag-btn:hover {
+  background: var(--mm-rose-side);
+}
+
+.mm-btn--icon {
+  inline-size: 44px;
+  padding-inline: 0;
+}
+
+/* Buttons that share a row with text leave only the room their side needs. */
+.mm-btn--small {
+  margin-block-end: 1em;
+}
+
+.mm-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding-inline: 8px;
+  color: var(--mm-brown);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mm-link:hover {
+  color: var(--mm-ink);
+}
+
+.mm-pick--fill .mm-btn {
+  flex: 1 1 0;
+}
+
+.mm-coin--long {
+  font-size: 38px;
+}
+
+.mm-progress {
+  block-size: 18px;
+  overflow: hidden;
+  border: 2px solid var(--mm-brown);
+  border-radius: 8px;
+  background: var(--mm-yellow);
+}
+
+.mm-progress > div {
+  inline-size: 33%;
+  block-size: 100%;
+  background: var(--mm-sun-side);
+}
+
+.enter {
+  animation: enter 220ms var(--ease) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.spin {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.progress-indeterminate {
+  animation: slide 1600ms ease-in-out infinite;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}
