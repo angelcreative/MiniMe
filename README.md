@@ -40,7 +40,7 @@ Dockerfile builds the SPA **without** secrets, then runs `node server/index.mjs`
 | Env | Purpose |
 |-----|---------|
 | `OPENAI_API_KEY` | Server-side OpenAI Images (`sk-…` from platform.openai.com) |
-| `OPENAI_IMAGE_MODEL` | Optional, default `gpt-image-1` |
+| `OPENAI_IMAGE_MODEL` | Optional, default `gpt-image-2.6-sunburst` |
 | `STRIPE_SECRET_KEY` | Checkout + session verify |
 | `PAYMENT_TOKEN_SECRET` | HMAC for one-time tokens (use a dedicated secret) |
 | `APP_BASE_URL` | Public HTTPS URL (Railway domain or `https://myminime.space`) |

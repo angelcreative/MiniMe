@@ -18,10 +18,18 @@ const PRICE_EUR_CENTS = Number(process.env.PRICE_EUR_CENTS || 100); // €1.00
 const PRICE_USD_CENTS = Number(process.env.PRICE_USD_CENTS || 110); // $1.10
 const TOKEN_TTL_MS = Number(process.env.PAYMENT_TOKEN_TTL_MS || 15 * 60 * 1000);
 const APP_BASE_URL = (process.env.APP_BASE_URL || '').replace(/\/$/, '');
-const OPENAI_IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || 'gpt-image-1';
+const OPENAI_IMAGE_MODEL = process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2.6-sunburst';
 // Tried in order when the configured model isn't available to this API key.
+// OpenAI retires image models with about 3 months' notice:
+// https://developers.openai.com/api/docs/deprecations
 const IMAGE_MODEL_CANDIDATES = [
-  ...new Set([OPENAI_IMAGE_MODEL, 'gpt-image-1.5', 'gpt-image-1', 'gpt-image-1-mini']),
+  ...new Set([
+    OPENAI_IMAGE_MODEL,
+    'gpt-image-2.6-sunburst',
+    'gpt-image-2.6-flare',
+    'gpt-image-2.5-sunburst',
+    'gpt-image-2.5-flare',
+  ]),
 ];
 let workingImageModel = null;
 
