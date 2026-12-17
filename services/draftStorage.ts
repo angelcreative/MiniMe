@@ -7,6 +7,7 @@ const KEYS = {
   mom: `${PREFIX}mom`,
   gender: `${PREFIX}gender`,
   paymentToken: `${PREFIX}paymentToken`,
+  currency: `${PREFIX}currency`,
 } as const;
 
 export type StoredImage = {
@@ -179,6 +180,16 @@ export function saveDraftGender(gender: ChildGender): void {
 export function saveDraftPaymentToken(token: string | null): void {
   if (!token) removeRaw(KEYS.paymentToken);
   else writeRaw(KEYS.paymentToken, token);
+}
+
+/** The currency the visitor picked; it outlives a portrait, so the next price matches. */
+export function loadDraftCurrency(): 'EUR' | 'USD' | null {
+  const c = readRaw(KEYS.currency);
+  return c === 'EUR' || c === 'USD' ? c : null;
+}
+
+export function saveDraftCurrency(currency: 'EUR' | 'USD'): void {
+  writeRaw(KEYS.currency, currency);
 }
 
 export function clearDraftPhotos(): void {

@@ -25,7 +25,11 @@ export type Messages = {
   resultSubtitle: string;
   download: string;
   share: string;
+  tryAnother: string;
   startOver: string;
+  startOverConfirm: string;
+  yourPortraits: string;
+  portraitNumber: string;
   aiGenerated: string;
   photosMissingPaid: string;
   photosMissingCreator: string;
@@ -119,7 +123,11 @@ export const MESSAGES: Record<Lang, Messages> = {
     resultSubtitle: 'Imagined from both parents’ features.',
     download: 'Download',
     share: 'Share',
-    startOver: 'Start again',
+    tryAnother: 'Try another shot',
+    startOver: 'Start over (clear all)',
+    startOverConfirm: 'This removes both photos and your portraits from this page. Download the ones you want to keep first. Start over?',
+    yourPortraits: 'Your portraits',
+    portraitNumber: 'Portrait {n}',
     aiGenerated: 'AI generated',
     photosMissingPaid: 'Your payment is confirmed. Add both photos again and generate. You won\'t be charged twice.',
     photosMissingCreator: 'Add both photos, then generate.',
@@ -211,7 +219,11 @@ export const MESSAGES: Record<Lang, Messages> = {
     resultSubtitle: 'Imaginado a partir de los rasgos de ambos.',
     download: 'Descargar',
     share: 'Compartir',
-    startOver: 'Empezar de nuevo',
+    tryAnother: 'Probar otro retrato',
+    startOver: 'Empezar de cero (borrar todo)',
+    startOverConfirm: 'Se quitarán las dos fotos y tus retratos de esta página. Descarga antes los que quieras conservar. ¿Empezar de cero?',
+    yourPortraits: 'Tus retratos',
+    portraitNumber: 'Retrato {n}',
     aiGenerated: 'Generado con IA',
     photosMissingPaid: 'Tu pago está confirmado. Vuelve a añadir ambas fotos y genera. No se te cobrará dos veces.',
     photosMissingCreator: 'Añade ambas fotos y luego genera.',

@@ -74,6 +74,26 @@ h3,
   background: var(--mm-rose-side);
 }
 
+/* One of the portraits already made: press it to see it large. */
+.mm-thumb {
+  inline-size: 64px;
+  block-size: 64px;
+  overflow: hidden;
+  border: 2px solid var(--mm-line);
+  border-radius: 14px;
+}
+
+.mm-thumb[aria-pressed='true'] {
+  border-color: var(--mm-brown);
+  box-shadow: 0 0 0 2px var(--mm-sun);
+}
+
+.mm-thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
 .mm-btn--icon {
   inline-size: 44px;
   padding-inline: 0;

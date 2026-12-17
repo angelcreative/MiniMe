@@ -1,25 +1,33 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ImageUploader } from './components/ImageUploader';
 import { Button } from './components/Button';
-import { PaymentCheckout } from './components/PaymentCheckout';
+import { PaymentCheckout, PRICE_LABEL } from './components/PaymentCheckout';
 import { UploadedImage, GenerationState, ChildGender } from './types';
 import {
   CheckoutCurrency,
+  createCheckoutSession,
   generateChildPortrait,
   verifyCheckoutSession,
 } from './services/apiService';
 import {
   clearDraftAfterSuccess,
+  loadDraftCurrency,
   loadDraftDad,
   loadDraftGender,
   loadDraftMom,
   loadDraftPaymentToken,
   readPhotosForGenerate,
+  saveDraftCurrency,
   saveDraftGender,
   saveDraftImage,
   saveDraftPaymentToken,
   storedToUploaded,
 } from './services/draftStorage';
+import {
+  clearStashedPortraits,
+  loadStashedPortraits,
+  stashPortraits,
+} from './services/portraitStash';
 import { HereditySamples } from './components/HereditySamples';
 import { GenerationWaitExperience } from './components/GenerationWaitExperience';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
@@ -85,7 +93,9 @@ const App: React.FC = () => {
   const [dadImage, setDadImage] = useState<UploadedImage | null>(() => loadDraftDad());
   const [momImage, setMomImage] = useState<UploadedImage | null>(() => loadDraftMom());
   const [gender, setGender] = useState<ChildGender>(() => loadDraftGender());
-  const [currency, setCurrency] = useState<CheckoutCurrency>(detectCurrency);
+  const [currency, setCurrency] = useState<CheckoutCurrency>(
+    () => loadDraftCurrency() ?? detectCurrency()
+  );
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [paymentToken, setPaymentToken] = useState<string | null>(() =>
@@ -99,6 +109,9 @@ const App: React.FC = () => {
     resultImage: null,
     error: null,
   });
+  /** Every portrait made so far, oldest first. The one on screen is genState.resultImage. */
+  const [portraits, setPortraits] = useState<string[]>([]);
+  const [openingCheckout, setOpeningCheckout] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
 
   // On narrow screens the panel sits below the form: bring checkout, progress
@@ -122,6 +135,11 @@ const App: React.FC = () => {
   const persistGender = (g: ChildGender) => {
     setGender(g);
     saveDraftGender(g);
+  };
+
+  const persistCurrency = (c: CheckoutCurrency) => {
+    setCurrency(c);
+    saveDraftCurrency(c);
   };
 
   const rememberPaymentToken = (token: string | null) => {
@@ -178,13 +196,16 @@ const App: React.FC = () => {
       });
       clearDraftAfterSuccess();
       if (!opts.creatorBypass) rememberPaymentToken(null);
+      void clearStashedPortraits();
+      setPortraits((prev) => [...prev, resultBase64]);
       setGenState({ isLoading: false, resultImage: resultBase64, error: null });
       setCheckoutOpen(false);
     } catch (err: any) {
       const msg = String(err?.message || "We couldn't create the portrait. Try again in a moment.");
       setGenState({
         isLoading: false,
-        resultImage: null,
+        // A paid visitor goes back to the form, where the retry costs nothing.
+        resultImage: opts.creatorBypass ? (portraits.at(-1) ?? null) : null,
         error: opts.creatorBypass ? `Creator generate failed: ${msg}` : msg,
       });
       setCheckoutOpen(false);
@@ -192,6 +213,14 @@ const App: React.FC = () => {
         rememberPaymentToken(null);
       }
     }
+  };
+
+  /** Back from Stripe without paying: the portrait they already had is still there. */
+  const showStashedPortraits = async () => {
+    const earlier = await loadStashedPortraits();
+    if (!earlier.length) return;
+    setPortraits(earlier);
+    setGenState((s) => ({ ...s, resultImage: earlier[earlier.length - 1] }));
   };
 
   useEffect(() => {
@@ -212,6 +241,8 @@ const App: React.FC = () => {
         if (dad) setDadImage(dad);
         if (mom) setMomImage(mom);
         setGender(loadDraftGender());
+        const earlier = await loadStashedPortraits();
+        setPortraits(earlier);
         try {
           const result = await verifyCheckoutSession(sessionId);
           if (!result?.paymentToken) {
@@ -225,7 +256,7 @@ const App: React.FC = () => {
           const token = loadDraftPaymentToken();
           setGenState({
             isLoading: false,
-            resultImage: null,
+            resultImage: token ? null : (earlier.at(-1) ?? null),
             error: e?.message || (token ? t.photosMissingPaid : t.verifyFailed),
           });
         }
@@ -236,6 +267,7 @@ const App: React.FC = () => {
         ...s,
         error: t.paymentCancelled,
       }));
+      void showStashedPortraits();
     } else {
       const existing = loadDraftPaymentToken();
       if (existing && (!loadDraftDad() || !loadDraftMom())) {
@@ -244,6 +276,7 @@ const App: React.FC = () => {
           error: t.photosMissingPaid,
         }));
       }
+      if (!existing) void showStashedPortraits();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -277,6 +310,45 @@ const App: React.FC = () => {
       setGenState({ isLoading: false, resultImage: null, error: null });
       setCheckoutOpen(true);
     })();
+  };
+
+  /** Same two photos, one more portrait: straight to Stripe in the currency they chose. */
+  const handleTryAnother = async () => {
+    const { dad, mom } = resolveParents();
+    if (!dad || !mom) return;
+    saveDraftGender(gender);
+    const bypass = creatorAccess || readCreatorAccess();
+    if (bypass) {
+      void runGeneration({ creatorBypass: bypass });
+      return;
+    }
+    setOpeningCheckout(true);
+    setGenState((s) => ({ ...s, error: null }));
+    try {
+      await saveDraftImage('dad', dad);
+      await saveDraftImage('mom', mom);
+      saveDraftCurrency(currency);
+      await stashPortraits(portraits);
+      const { url } = await createCheckoutSession(currency);
+      window.location.assign(url);
+    } catch (e: any) {
+      setGenState((s) => ({ ...s, error: e?.message || t.stripeFail }));
+    } finally {
+      setOpeningCheckout(false);
+    }
+  };
+
+  const handleStartOver = () => {
+    if (!window.confirm(t.startOverConfirm)) return;
+    clearDraftAfterSuccess();
+    void clearStashedPortraits();
+    setDadImage(null);
+    setMomImage(null);
+    setPortraits([]);
+    setPaymentToken(null);
+    setCheckoutOpen(false);
+    setGenState({ isLoading: false, resultImage: null, error: null });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleDownload = async () => {
@@ -392,6 +464,22 @@ const App: React.FC = () => {
                       {t.aiGenerated}
                     </span>
                   </div>
+                  {portraits.length > 1 && (
+                    <div role="group" aria-label={t.yourPortraits} className="flex flex-wrap gap-2">
+                      {portraits.map((src, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          className="mm-thumb"
+                          aria-label={t.portraitNumber.replace('{n}', String(i + 1))}
+                          aria-pressed={src === genState.resultImage}
+                          onClick={() => setGenState((s) => ({ ...s, resultImage: src }))}
+                        >
+                          <img src={src} alt="" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <div className="flex flex-col gap-2 px-2">
                     <h2 className="font-serif text-heading text-text">{t.resultTitle}</h2>
                     <p className="text-small text-muted">{t.resultSubtitle}</p>
@@ -401,15 +489,30 @@ const App: React.FC = () => {
                       <DownloadSimple size={16} weight="bold" aria-hidden />
                       {t.download}
                     </Button>
-                    <Button size="lg" onClick={handleShare}>
+                    <Button variant="secondary" size="lg" onClick={handleShare}>
                       <ShareNetwork size={16} weight="bold" aria-hidden />
                       {t.share}
                     </Button>
                   </div>
-                  <Button variant="ghost" onClick={() => window.location.reload()}>
-                    <ArrowCounterClockwise size={16} aria-hidden />
-                    {t.startOver}
-                  </Button>
+                  <div className="flex flex-col">
+                    <Button
+                      size="lg"
+                      className="w-full"
+                      onClick={handleTryAnother}
+                      isLoading={openingCheckout}
+                      disabled={!parentsReady}
+                    >
+                      {openingCheckout
+                        ? t.redirecting
+                        : creatorMode
+                          ? t.tryAnother
+                          : `${t.tryAnother} · ${PRICE_LABEL[currency]}`}
+                    </Button>
+                    <Button variant="ghost" onClick={handleStartOver} disabled={openingCheckout}>
+                      <ArrowCounterClockwise size={16} aria-hidden />
+                      {t.startOver}
+                    </Button>
+                  </div>
                 </div>
               ) : showFlow ? (
                 <div className="p-2">
@@ -434,7 +537,7 @@ const App: React.FC = () => {
                   ) : (
                     <PaymentCheckout
                       currency={currency}
-                      onCurrencyChange={setCurrency}
+                      onCurrencyChange={persistCurrency}
                       onBeforeRedirect={async () => {
                         await saveDraftImage('dad', dadImage);
                         await saveDraftImage('mom', momImage);

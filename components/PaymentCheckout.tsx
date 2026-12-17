@@ -18,7 +18,7 @@ interface Props {
   onPaymentError: (message: string) => void;
 }
 
-const DISPLAY: Record<CheckoutCurrency, string> = { EUR: '€1', USD: '$1.10' };
+export const PRICE_LABEL: Record<CheckoutCurrency, string> = { EUR: '€1', USD: '$1.10' };
 
 export const PaymentCheckout: React.FC<Props> = ({
   currency,
@@ -101,7 +101,7 @@ export const PaymentCheckout: React.FC<Props> = ({
       <div className="flex flex-wrap items-center gap-6">
         <p className={`mm-coin ${currency === 'USD' ? 'mm-coin--long' : ''}`}>
           <span className="sr-only">{t.checkoutFee}: </span>
-          {DISPLAY[currency]}
+          {PRICE_LABEL[currency]}
         </p>
         <Picker<CheckoutCurrency>
           label="Currency"
