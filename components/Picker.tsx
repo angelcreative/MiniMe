@@ -1,4 +1,5 @@
 import React from 'react';
+import { play } from '../services/sound';
 
 interface Option<T extends string> {
   id: T;
@@ -32,7 +33,10 @@ export function Picker<T extends string>({
           key={opt.id}
           type="button"
           aria-pressed={opt.id === value}
-          onClick={() => onChange(opt.id)}
+          onClick={() => {
+            if (opt.id !== value) play('select');
+            onChange(opt.id);
+          }}
           className={`mm-btn mm-btn--pink ${size === 'sm' ? 'mm-btn--small' : ''}`}
         >
           {opt.face && <img src={opt.face} alt="" />}

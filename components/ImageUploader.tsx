@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { play } from '../services/sound';
 import { UploadedImage } from '../types';
 import { CameraCapture } from './CameraCapture';
 import { compressForStorage } from '../services/draftStorage';
@@ -122,6 +123,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
               <button
                 type="button"
                 onClick={() => {
+                  play('close');
                   onRemove();
                   setFormatError(null);
                 }}
@@ -134,7 +136,10 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
           ) : (
             <button
               type="button"
-              onClick={triggerFileUpload}
+              onClick={() => {
+                play('tap', { emphasis: 'subtle' });
+                triggerFileUpload();
+              }}
               aria-label={`${t.upload} · ${label}`}
               className="mm-slot absolute inset-0 w-full h-full"
             >
@@ -164,7 +169,10 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
             <Button
               variant="secondary"
               className="mm-btn--icon"
-              onClick={() => setShowCamera(true)}
+              onClick={() => {
+                play('open');
+                setShowCamera(true);
+              }}
               aria-label={`${t.camera} · ${label}`}
               title={t.camera}
             >
@@ -181,7 +189,10 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       </div>
 
       {showCamera && (
-        <CameraCapture onCapture={handleCapture} onClose={() => setShowCamera(false)} />
+        <CameraCapture onCapture={handleCapture} onClose={() => {
+            play('close');
+            setShowCamera(false);
+          }} />
       )}
     </>
   );

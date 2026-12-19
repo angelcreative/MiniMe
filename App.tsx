@@ -31,6 +31,8 @@ import {
 import { HereditySamples } from './components/HereditySamples';
 import { GenerationWaitExperience } from './components/GenerationWaitExperience';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { SoundToggle } from './components/SoundToggle';
+import { play } from './services/sound';
 import { useLanguage } from './i18n/LanguageContext';
 import { Mark } from './components/Mark';
 import { Picker } from './components/Picker';
@@ -123,11 +125,13 @@ const App: React.FC = () => {
   }, [checkoutOpen, genState.resultImage]);
 
   const persistDad = (img: UploadedImage | null) => {
+    if (img) play('success', { emphasis: 'subtle' });
     setDadImage(img);
     void saveDraftImage('dad', img);
   };
 
   const persistMom = (img: UploadedImage | null) => {
+    if (img) play('success', { emphasis: 'subtle' });
     setMomImage(img);
     void saveDraftImage('mom', img);
   };
@@ -197,10 +201,12 @@ const App: React.FC = () => {
       clearDraftAfterSuccess();
       if (!opts.creatorBypass) rememberPaymentToken(null);
       void clearStashedPortraits();
+      play('success', { emphasis: 'strong' });
       setPortraits((prev) => [...prev, resultBase64]);
       setGenState({ isLoading: false, resultImage: resultBase64, error: null });
       setCheckoutOpen(false);
     } catch (err: any) {
+      play('error');
       const msg = String(err?.message || "We couldn't create the portrait. Try again in a moment.");
       setGenState({
         isLoading: false,
@@ -340,6 +346,7 @@ const App: React.FC = () => {
 
   const handleStartOver = () => {
     if (!window.confirm(t.startOverConfirm)) return;
+    play('close');
     clearDraftAfterSuccess();
     void clearStashedPortraits();
     setDadImage(null);
@@ -421,7 +428,10 @@ const App: React.FC = () => {
           <Mark />
           MiniMe
         </a>
-        <LanguageSwitcher />
+        <div className="flex items-center gap-2">
+          <SoundToggle />
+          <LanguageSwitcher />
+        </div>
       </header>
 
       <main className="max-w-content mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">

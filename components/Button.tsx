@@ -1,4 +1,5 @@
 import React from 'react';
+import { play } from '../services/sound';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
 type Size = 'md' | 'lg';
@@ -35,6 +36,7 @@ export const Button: React.FC<ButtonProps> = ({
   className = '',
   disabled,
   type = 'button',
+  onClick,
   ...props
 }) => (
   <button
@@ -43,6 +45,10 @@ export const Button: React.FC<ButtonProps> = ({
     aria-busy={isLoading || undefined}
     className={`${VARIANTS[variant]} ${variant === 'ghost' ? '' : SIZES[size]} ${className}`}
     {...props}
+    onClick={(e) => {
+      play('tap', { emphasis: variant === 'primary' ? 'normal' : 'subtle' });
+      onClick?.(e);
+    }}
   >
     {isLoading && <Spinner />}
     {children}

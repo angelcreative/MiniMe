@@ -27,6 +27,9 @@ export type Messages = {
   share: string;
   tryAnother: string;
   startOver: string;
+  sound: string;
+  soundOn: string;
+  soundOff: string;
   startOverConfirm: string;
   yourPortraits: string;
   portraitNumber: string;
@@ -125,6 +128,9 @@ export const MESSAGES: Record<Lang, Messages> = {
     share: 'Share',
     tryAnother: 'Try another shot',
     startOver: 'Start over (clear all)',
+    sound: 'Sound',
+    soundOn: 'Sound on',
+    soundOff: 'Sound off',
     startOverConfirm: 'This removes both photos and your portraits from this page. Download the ones you want to keep first. Start over?',
     yourPortraits: 'Your portraits',
     portraitNumber: 'Portrait {n}',
@@ -221,6 +227,9 @@ export const MESSAGES: Record<Lang, Messages> = {
     share: 'Compartir',
     tryAnother: 'Probar otro retrato',
     startOver: 'Empezar de cero (borrar todo)',
+    sound: 'Sonido',
+    soundOn: 'Sonido activado',
+    soundOff: 'Sonido desactivado',
     startOverConfirm: 'Se quitarán las dos fotos y tus retratos de esta página. Descarga antes los que quieras conservar. ¿Empezar de cero?',
     yourPortraits: 'Tus retratos',
     portraitNumber: 'Retrato {n}',
