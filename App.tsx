@@ -429,7 +429,7 @@ const App: React.FC = () => {
           MiniMe
         </a>
         <div className="flex items-center gap-2">
-          <SoundToggle />
+          <SoundToggle label={t.sound} onLabel={t.soundOn} offLabel={t.soundOff} />
           <LanguageSwitcher />
         </div>
       </header>

@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { SoundToggle } from '../components/SoundToggle';
+import { bindLandingSounds } from './sounds';
 import { Mark } from '../components/Mark';
 import { Picker } from '../components/Picker';
 import boyFace from './assets/boy.svg';
@@ -426,6 +428,7 @@ const rememberSpanish = () => {
 };
 
 export function Landing() {
+  useEffect(() => bindLandingSounds(), []);
   return (
     <div className="mm-page">
       <header className="mm-wrap mm-header">
@@ -438,9 +441,12 @@ export function Landing() {
           <a href="#how">Steps</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <ToyButton href={APP_HREF} size="small" aria-label="€1, make our MiniMe">
-          €1
-        </ToyButton>
+        <div className="mm-header-actions">
+          <SoundToggle />
+          <ToyButton href={APP_HREF} size="small" aria-label="€1, make our MiniMe">
+            €1
+          </ToyButton>
+        </div>
       </header>
       <main>
         <Hero />

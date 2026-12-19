@@ -103,6 +103,17 @@ body {
 
 /* ── Header and footer ────────────────────────────────────────────────────── */
 
+.mm-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mm-page .mm-btn--icon {
+  inline-size: 44px;
+  padding-inline: 0;
+}
+
 .mm-header {
   display: flex;
   align-items: center;
@@ -597,5 +608,13 @@ body {
     color: #5f5952;
     font-size: 18px;
     line-height: 1.5;
+  }
+}
+
+/* On a phone the header keeps the logo, sound and €1; the sections are a short
+   scroll away and the footer links to them. */
+@media (max-width: 479px) {
+  .mm-header > .mm-nav {
+    display: none;
   }
 }
